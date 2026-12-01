@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevista simulada: Dom Casmurro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, literate, honest about being a simulation; secondary-school literature class.
+IDEA: a magazine interview page, set against the "ressaca" sea that names Capitu's eyes.
+PICTURE: a deep-sea band with layered waves under the title; below, the interview transcript itself.
+COLOUR and TYPE: undertow blue-green band, white page, coral for the student's voice; Literata headings and quotations, Source Sans 3 body. Night: the same sea, deeper.
+LAYOUT: band with title and disclaimer; question menu beside the growing transcript (stacks on phones); facts and sources at the end.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1a20);--ink:light-dark(#14232a,#e6f0f2);--muted:light-dark(#4a5d64,#a6bcc2);
+  --sea:light-dark(#0e4f66,#0b3b4d);--sea2:light-dark(#13708f,#11576f);--foam:#e9f6f8;--line:light-dark(#d3e0e4,#25424d);
+  --panel:light-dark(#f6fafb,#10252d);--coral:light-dark(#b8432f,#ff8a73);--coralBg:light-dark(#fdeee9,#2e1814);
+  --quote:light-dark(#eef6f8,#0f2c36);--focus:light-dark(#1d4ed8,#9cc3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:26px;margin-bottom:10px}h3{font-size:20px}
+.top{background:var(--sea);color:var(--foam);position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1;padding-top:clamp(26px,4vw,48px);padding-bottom:110px}
+.kicker{font-weight:700;letter-spacing:.02em;margin:0 0 8px;color:#bfe3ea}
+.top p.lead{max-width:60ch;font-size:19px;margin:12px 0 0;color:#e2f2f5}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.notice{position:relative;z-index:2;margin:-70px auto 0;max-width:1120px;padding:0 max(4vw,16px)}
+.notice div{background:var(--bg);border:3px solid var(--coral);border-radius:14px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,30,40,.15)}
+.notice strong{color:var(--coral)}
+.notice p{margin:4px 0}
+.layout{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;padding:28px 0 40px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+.menu{position:sticky;top:12px}
+@media(max-width:820px){.menu{position:static}}
+.qs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.qs button{width:100%;text-align:left;font:inherit;font-weight:600;min-height:48px;padding:10px 12px 10px 44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;position:relative}
+.qs button::before{content:attr(data-n);position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--sea2);color:#fff;font-size:14px;display:grid;place-items:center}
+.qs button.done{border-color:var(--sea2)}
+.qs button.done::before{content:"✓";background:var(--sea)}
+.prog{font-weight:700;margin:12px 0 0}
+.log{display:flex;flex-direction:column;gap:26px}
+.empty{color:var(--muted);border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center}
+.turn h3{font-size:17px;font-family:"Source Sans 3",sans-serif}
+.ask{align-self:flex-end;background:var(--coralBg);border-radius:16px 16px 4px 16px;padding:10px 16px;max-width:86%;margin-left:auto}
+.ask .who,.ans .who{display:block;font-size:14px;font-weight:700}
+.ask .who{color:var(--coral)}
+.ans{border-left:5px solid var(--sea2);padding:4px 0 4px 18px;margin-top:12px}
+.ans .who{color:var(--sea2)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 8px;margin-left:6px}
+.ans p{margin:6px 0;max-width:68ch}
+.obra{background:var(--quote);border-radius:10px;padding:10px 14px;margin:10px 0;max-width:68ch}
+.obra .lbl{font-size:14px;font-weight:700;color:var(--muted);display:block}
+.obra blockquote{margin:4px 0 0;font-family:Literata,Georgia,serif;font-size:17px}
+.refl{border:2px solid var(--sea2);border-radius:12px;padding:12px 14px;margin-top:12px;max-width:72ch}
+.refl strong{font-family:Literata,Georgia,serif;font-size:18px}
+.refl p{margin:4px 0 8px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 16px;border-radius:12px;border:2px solid var(--sea);background:var(--sea);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.facts{background:var(--panel);border-top:1px solid var(--line);padding:32px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols ul{margin:6px 0;padding-left:1.2em}.cols li{margin:4px 0}
+.src{font-size:15px;color:var(--muted)}
+.src a,.cols a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Atividade de literatura · Realismo brasileiro</p>
+    <h1>Entrevista simulada com Machado de Assis sobre <i>Dom Casmurro</i></h1>
+    <p class="lead">Escolha uma das 8 perguntas. Cada resposta traz um trecho real do romance e termina com uma pergunta para você pensar e responder.</p>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C150 20 300 100 450 60 S750 20 900 60 S1100 100 1200 60 V150 H0Z" fill="#13708f" opacity=".55"/>
+    <path d="M0 90 C200 50 350 130 550 90 S850 50 1000 90 S1150 120 1200 95 V150 H0Z" fill="#1b8aa8" opacity=".55"/>
+    <path d="M0 118 C180 95 380 145 600 118 S950 95 1200 120 V150 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<aside class="notice" aria-labelledby="avisoT">
+  <div>
+    <p><strong id="avisoT">⚠ Simulação didática.</strong> Machado de Assis morreu em 1908 e nunca deu esta entrevista. As respostas foram <strong>escritas para esta atividade</strong>, com base no romance e em fatos históricos, e <strong>não são falas reais do autor</strong>.</p>
+    <p>Só os trechos marcados como <em>“Da obra”</em>, com o capítulo indicado, são citações do livro (1899, em domínio público).</p>
+  </div>
+</aside>
+
+<main class="wrap layout">
+  <nav class="menu" aria-labelledby="menuT">
+    <h2 id="menuT">Perguntas</h2>
+    <ol class="qs" id="qs"></ol>
+    <p class="prog" id="prog" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="copy">Copiar minhas reflexões</button>
+    </div>
+    <p class="src" id="copyMsg" aria-live="polite"></p>
+  </nav>
+
+  <section aria-labelledby="logT">
+    <h2 id="logT">A entrevista</h2>
+    <div class="log" id="log"><p class="empty" id="empty">Escolha uma pergunta ao lado para começar a entrevista.</p></div>
+  </section>
+</main>
+
+<section class="facts" aria-labelledby="fatos">
+  <div class="wrap cols">
+    <div>
+      <h2 id="fatos">Fatos verificáveis</h2>
+      <ul>
+        <li>Joaquim Maria Machado de Assis nasceu em 21 de junho de 1839, no Morro do Livramento, Rio de Janeiro, neto de pessoas escravizadas alforriadas.</li>
+        <li>Não frequentou universidade e foi o primeiro presidente da Academia Brasileira de Letras, eleito em 1897.</li>
+        <li><i>Dom Casmurro</i> foi publicado em 1899 pela editora Garnier. Machado morreu em 29 de setembro de 1908.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fontes</h2>
+      <ul class="src">
+        <li><a href="https://pt.wikisource.org/wiki/Dom_Casmurro" target="_blank" rel="noopener">Texto integral de <i>Dom Casmurro</i> (Wikisource, domínio público)</a></li>
+        <li><a href="https://www12.senado.leg.br/noticias/materias/2008/09/26/cronologia-da-vida-de-machado-de-assis" target="_blank" rel="noopener">Cronologia da vida de Machado de Assis, texto da ABL (Agência Senado)</a></li>
+        <li><a href="https://www.gutenberg.org/ebooks/55752" target="_blank" rel="noopener">Edição de 1899, Garnier (Projeto Gutenberg / Biblioteca Nacional)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const Q = [
+  { q:"Por que o livro se chama “Dom Casmurro”?",
+    a:["Quem explica é o próprio narrador, logo no primeiro capítulo. Um rapaz do bairro lia versos para Bento no trem da Central; Bento cochilou, o poeta se ofendeu e passou a chamá-lo de Dom Casmurro.",
+       "“Casmurro” no sentido popular de homem fechado, calado; “Dom” por ironia, como se ele fosse fidalgo. Repare: o título é um apelido dado por outra pessoa, e o narrador aceita contar a vida inteira debaixo dele."],
+    o:["“Casmurro não está aqui no sentido que eles lhe dão, mas no que lhe pôs o vulgo de homem calado e metido consigo.”","Capítulo I, “Do título”"],
+    r:"Que apelido alguém poderia lhe dar a partir de um único momento? Esse apelido diria quem você é de verdade?" },
+  { q:"Quem conta a história, e por que isso importa?",
+    a:["Quem narra é Bento Santiago, já velho, morando no Engenho Novo e lembrando a juventude. Tudo o que você sabe de Capitu, de Escobar e de José Dias passa pela memória e pelos sentimentos dele.",
+       "Um narrador em primeira pessoa não é uma testemunha neutra: ele escolhe o que contar, o que calar e como interpretar cada gesto. Ler este livro é também desconfiar de quem conta."],
+    o:["“O meu fim evidente era atar as duas pontas da vida, e restaurar na velhice a adolescência.”","Capítulo II, “Do livro”"],
+    r:"Pense numa discussão que você já contou a alguém. A sua versão era completa? O que a outra pessoa contaria de um jeito diferente?" },
+  { q:"Afinal, Capitu traiu Bentinho?",
+    a:["Esta resposta fica com você, porque o romance não a dá. Só ouvimos Bento, um homem tomado pelo ciúme, que passa a ver no filho, Ezequiel, a semelhança com o amigo Escobar.",
+       "Capitu nunca conta a sua versão. A dúvida não é um defeito do livro: é a armadilha que ele arma para o leitor, que precisa julgar com provas vindas de um lado só."],
+    o:["No último capítulo, Bento conclui que a primeira amiga e o maior amigo acabaram “enganando-me”. É a conclusão dele, não uma prova apresentada no livro.","Capítulo CXLVIII, “É bem, e o resto?”"],
+    r:"Se você fosse juiz neste caso, que provas aceitaria? As de Bento bastariam para condenar alguém?" },
+  { q:"O que são os “olhos de ressaca” de Capitu?",
+    a:["Bento procura uma comparação para os olhos de Capitu e encontra a ressaca do mar: uma força que puxa para dentro, como a onda que volta da praia. Antes disso, o agregado José Dias já tinha falado em olhos “de cigana oblíqua e dissimulada”.",
+       "As duas imagens mostram como Capitu é vista pelos outros: atração e desconfiança ao mesmo tempo. Note que conhecemos os olhos dela sempre pelo olhar de um homem."],
+    o:["“Traziam não sei que fluido misterioso e enérgico, uma força que arrastava para dentro, como a vaga que se retira da praia, nos dias de ressaca.”","Capítulo XXXII, “Olhos de ressaca”"],
+    r:"Por que o narrador descreve Capitu tanto por metáforas, e não pelo que ela diz ou faz? Que efeito isso tem na imagem que você forma dela?" },
+  { q:"Quem é José Dias, e por que ele é tão importante?",
+    a:["José Dias é um agregado: vive na casa de D. Glória sem ser parente nem empregado, dependendo da família. Era uma figura comum nas casas ricas do Rio do século XIX.",
+       "Para manter o seu lugar, ele agrada, aconselha e se faz indispensável. É ele quem lembra a promessa de que Bentinho seria padre e quem primeiro desconfia de Capitu. Pequenas falas dele mudam o rumo da vida de todos."],
+    o:["Bentinho, escondido atrás da porta, ouve José Dias falar dele e da filha do vizinho Pádua: é a primeira cena do romance que move a história.","Capítulos III, “A denúncia”, e V, “O agregado”"],
+    r:"Quem depende de favores precisa agradar a quem tem poder. Que situações parecidas você reconhece hoje, na escola, no trabalho ou na internet?" },
+  { q:"Por que Bentinho foi parar no seminário?",
+    a:["Por causa de uma promessa: D. Glória prometeu a Deus que o filho seria padre. Bentinho cresce destinado à batina, mas apaixonado por Capitu, e os dois buscam um jeito de escapar desse destino.",
+       "Ele chega a imaginar pedir ajuda ao próprio imperador. No fim, a família encontra uma solução: custear os estudos de outro rapaz para que ele se torne padre no lugar de Bentinho. Fé, autoridade da mãe e dinheiro decidiam o futuro de um jovem."],
+    o:["Bentinho sonha em pedir ao imperador D. Pedro II que convença a mãe a desistir da promessa.","Capítulo XXIX, “O imperador”"],
+    r:"Até que ponto a família pode decidir o futuro de um jovem? Que expectativas ou “promessas” pesam sobre os jovens hoje?" },
+  { q:"Como o Rio de Janeiro do século XIX aparece no romance?",
+    a:["A história se passa no Rio do Segundo Reinado: a casa da rua de Matacavalos, o seminário, os passeios, depois o Engenho Novo da velhice de Bento. É o mundo de uma elite que vive de rendas, favores e aparências.",
+       "Há também pessoas escravizadas trabalhando nas casas, quase sempre em segundo plano na narração de Bento. O livro saiu em 1899, onze anos depois da Lei Áurea, olhando para um passado escravista recente."],
+    o:["“Uma noite destas, vindo da cidade para o Engenho Novo, encontrei no trem da Central um rapaz aqui do bairro…”","Capítulo I, “Do título”"],
+    r:"Por que a narração de Bento quase não dá voz às pessoas escravizadas da casa? O que isso revela sobre o ponto de vista dele e sobre a sociedade da época?" },
+  { q:"Em que momento da sua vida o senhor publicou este livro?",
+    a:["Dom Casmurro saiu em 1899, quando eu tinha 60 anos. Eu já tinha publicado Memórias Póstumas de Brás Cubas e Quincas Borba, romances que olham com ironia para a elite do Rio, e presidia a Academia Brasileira de Letras desde 1897.",
+       "Nasci no Morro do Livramento, neto de pessoas alforriadas, e não cursei universidade. Escrevi este livro já maduro, num Brasil que tinha acabado de abolir a escravidão e de virar república."],
+    o:["Machado foi eleito o primeiro presidente da Academia Brasileira de Letras e publicou Dom Casmurro em 1899 pela Garnier.","Fatos biográficos: cronologia da ABL"],
+    r:"Um neto de pessoas alforriadas, sem diploma universitário, tornou-se o primeiro presidente da Academia Brasileira de Letras. O que essa trajetória diz sobre talento, oportunidade e preconceito no Brasil do século XIX?" }
+];
+
+const notes = (() => { try { return JSON.parse(localStorage.getItem("entrevista-machado") || "{}"); } catch(e){ return {}; } })();
+const asked = new Set();
+$("qs").innerHTML = Q.map((x,i) => `<li><button type="button" data-i="${i}" data-n="${i+1}">${x.q}</button></li>`).join("");
+const btns = [...$("qs").querySelectorAll("button")];
+btns.forEach(b => b.addEventListener("click", () => ask(+b.dataset.i)));
+
+function prog(){ $("prog").textContent = `${asked.size} de ${Q.length} perguntas feitas` + (asked.size === Q.length ? ". Entrevista completa!" : "."); }
+
+function ask(i){
+  if (asked.has(i)){ const t = $("t"+i); t.scrollIntoView({behavior:"smooth", block:"start"}); $("h"+i).focus({preventScroll:true}); return; }
+  asked.add(i); btns[i].classList.add("done"); btns[i].setAttribute("aria-label", `${Q[i].q} (já perguntada, ir para a resposta)`);
+  $("empty") && $("empty").remove();
+  const x = Q[i];
+  const art = document.createElement("article");
+  art.className = "turn"; art.id = "t"+i;
+  art.innerHTML = `<h3 id="h${i}" tabindex="-1" class="sr">Pergunta ${i+1}</h3>
+    <div class="ask"><span class="who">Você pergunta</span>${x.q}</div>
+    <div class="ans"><span class="who">Machado de Assis <span class="tag">resposta simulada</span></span>
+      ${x.a.map(p => `<p>${p}</p>`).join("")}
+      <div class="obra"><span class="lbl">Da obra · ${x.o[1]}</span><blockquote>${x.o[0]}</blockquote></div>
+      <div class="refl"><strong>Agora é com você</strong><p>${x.r}</p>
+        <label class="sr" for="n${i}">Sua resposta à pergunta de reflexão ${i+1}</label>
+        <textarea id="n${i}" placeholder="Escreva sua reflexão (fica salva só neste navegador)"></textarea></div>
+    </div>`;
+  $("log").appendChild(art);
+  const ta = $("n"+i); ta.value = notes[i] || "";
+  ta.addEventListener("input", () => { notes[i] = ta.value; try { localStorage.setItem("entrevista-machado", JSON.stringify(notes)); } catch(e){} });
+  prog();
+  art.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  $("h"+i).focus({preventScroll:true});
+}
+
+$("copy").addEventListener("click", async () => {
+  const parts = Q.map((x,i) => notes[i] && notes[i].trim() ? `${i+1}. ${x.q}\nReflexão proposta: ${x.r}\nMinha resposta: ${notes[i].trim()}` : null).filter(Boolean);
+  if (!parts.length){ $("copyMsg").textContent = "Você ainda não escreveu nenhuma reflexão."; return; }
+  const text = "Entrevista simulada com Machado de Assis sobre Dom Casmurro: minhas reflexões\n\n" + parts.join("\n\n");
+  try { await navigator.clipboard.writeText(text); $("copyMsg").textContent = `${parts.length} reflexão(ões) copiada(s). Cole no Moodle ou no seu caderno digital.`; }
+  catch(e){ $("copyMsg").textContent = "Não foi possível copiar automaticamente. Selecione o texto das caixas e copie manualmente."; }
+});
+
+prog();
+}
+</script>
+</body>
+</html>
